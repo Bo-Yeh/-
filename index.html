@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1c5b5a" />
+    <meta name="description" content="依即時天氣規劃洗衣與收衣時間的個人助理。" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="晾晾好" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+    <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
+    <title>晾晾好｜洗衣天氣助理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="晾晾好首頁"><span class="brand-mark">∿</span>晾晾好</a>
+        <button id="locationButton" class="text-button" type="button">定位中…</button>
+      </header>
+
+      <section id="top" class="hero-card" aria-labelledby="weatherTitle">
+        <div class="eyebrow">洗衣天氣助理</div>
+        <div class="weather-heading">
+          <div>
+            <h1 id="weatherTitle">正在取得天氣</h1>
+            <p id="weatherDetail">請允許位置權限，或稍候再試。</p>
+          </div>
+          <div id="weatherIcon" class="weather-icon" aria-hidden="true">☁</div>
+        </div>
+        <div class="weather-stats" aria-label="目前天氣">
+          <div><span>體感溫度</span><strong id="temperature">--°</strong></div>
+          <div><span>相對濕度</span><strong id="humidity">--%</strong></div>
+          <div><span>風速</span><strong id="wind">--</strong></div>
+        </div>
+        <div id="adviceBanner" class="advice-banner neutral"><span>○</span><p>天氣資料載入後，會給你今天的洗衣建議。</p></div>
+      </section>
+
+      <section class="section" aria-labelledby="laundryTitle">
+        <div class="section-heading"><div><p class="eyebrow">洗衣規劃</p><h2 id="laundryTitle">這次要晾什麼？</h2></div><span class="step">01</span></div>
+        <form id="laundryForm">
+          <div class="field-group">
+            <label>衣物厚度</label>
+            <div class="choice-grid" role="radiogroup">
+              <label><input type="radio" name="fabric" value="light" /><span>輕薄衣物<small>T 恤、內衣</small></span></label>
+              <label><input type="radio" name="fabric" value="normal" checked /><span>一般衣物<small>襯衫、褲子</small></span></label>
+              <label><input type="radio" name="fabric" value="heavy" /><span>厚重衣物<small>毛巾、牛仔褲</small></span></label>
+              <label><input type="radio" name="fabric" value="bedding" /><span>寢具<small>床單、被套</small></span></label>
+            </div>
+          </div>
+          <div class="settings-row">
+            <label>晾曬位置<select id="location"><option value="outdoor">戶外通風處</option><option value="indoor-ventilated">室內通風處</option><option value="indoor">室內無明顯通風</option></select></label>
+            <label>脫水程度<select id="spin"><option value="strong">強脫水</option><option value="normal" selected>一般脫水</option><option value="weak">弱脫水</option></select></label>
+          </div>
+          <div class="estimate-panel"><div><span>預估晾乾時間</span><strong id="dryTime">--</strong><p id="dryDetail">等待天氣資料</p></div><div class="sun-icon" aria-hidden="true">☼</div></div>
+          <div class="button-row"><button id="startButton" class="primary-button" type="button">開始洗衣</button><button id="hungButton" class="secondary-button" type="button">我已晾好</button></div>
+        </form>
+      </section>
+
+      <section class="section active-card" aria-labelledby="statusTitle">
+        <div class="section-heading"><div><p class="eyebrow">目前狀態</p><h2 id="statusTitle">尚未建立洗衣行程</h2></div><span class="step">02</span></div>
+        <p id="statusDescription">點選「開始洗衣」即可設定洗衣完成提醒。</p>
+        <div id="timerControls" class="timer-controls hidden"><label>洗程時間<select id="washMinutes"><option value="30">30 分鐘</option><option value="45" selected>45 分鐘</option><option value="60">60 分鐘</option><option value="90">90 分鐘</option></select></label><button id="confirmWashButton" class="primary-button compact" type="button">設定提醒</button></div>
+      </section>
+
+      <section class="tips" aria-labelledby="tipsTitle"><span aria-hidden="true">✦</span><div><h2 id="tipsTitle">小提醒</h2><p id="rainTip">我們會持續檢查短期天氣；若偵測到可能影響晾衣的降雨，會在頁面開啟期間通知你。</p></div></section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
